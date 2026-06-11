@@ -1,0 +1,211 @@
+{
+  "visitantes": [
+    {
+      "id": "v001",
+      "nombre": "Ana Martinez",
+      "correo": "ana@example.com",
+      "telefono": "3001234567",
+      "interes": "Productos agricolas",
+      "comentario": "Desea conocer el catalogo de la feria.",
+      "creadoEn": "2026-06-01T09:00:00.000Z"
+    },
+    {
+      "id": "v002",
+      "nombre": "Luis Gomez",
+      "correo": "luis@example.com",
+      "telefono": "3119876543",
+      "interes": "Talleres comunitarios",
+      "comentario": "Pregunta por horarios de capacitacion.",
+      "creadoEn": "2026-06-01T10:00:00.000Z"
+    },
+    {
+      "id": "bXH_FBPg49g",
+      "nombre": "felipe londoño",
+      "correo": "felipe@gmail.com",
+      "telefono": "3246541324",
+      "interes": "Productos agricolas",
+      "comentario": "todo esta bueno y funciona de maera correcta",
+      "creadoEn": "2026-06-11T13:29:31.036Z"
+    },
+    {
+      "id": "-pZu1sxqkN0",
+      "nombre": "juan jose perez",
+      "correo": "juanjo12@gmail.com",
+      "telefono": "3246541345",
+      "interes": "Talleres comunitarios",
+      "comentario": "todo tuvo un exelente reultado",
+      "creadoEn": "2026-06-11T13:30:01.372Z"
+    },
+    {
+      "id": "di7lwQIUm8Y",
+      "nombre": "felipe londoño",
+      "correo": "felipe@gmail.com",
+      "telefono": "3246541324",
+      "interes": "Emprendimientos rurales",
+      "comentario": "todo fue bueno",
+      "creadoEn": "2026-06-11T13:40:09.510Z"
+    }
+  ],
+  "mejoras": [
+    {
+      "id": "m001",
+      "titulo": "Mejorar accesibilidad de formularios",
+      "problema": "Algunos campos necesitan ayudas mas claras para el usuario.",
+      "prioridad": "Alta",
+      "implementacion": "Agregar textos de ayuda, labels y mensajes de error especificos.",
+      "estado": "Pendiente",
+      "creadoEn": "2026-06-01T11:00:00.000Z"
+    },
+    {
+      "id": "m002",
+      "titulo": "Exportar registros en CSV",
+      "problema": "Los organizadores necesitan los datos en un formato que puedan abrir en Excel.",
+      "prioridad": "Media",
+      "implementacion": "Crear una funcion que convierta el array de visitantes a CSV y lo descargue usando un enlace con Blob, sin librerias adicionales.",
+      "estado": "En analisis",
+      "creadoEn": "2026-06-01T11:10:00.000Z"
+    },
+    {
+      "id": "m003",
+      "titulo": "Filtro de busqueda en tabla de visitantes",
+      "problema": "Con muchos registros es dificil encontrar un visitante especifico.",
+      "prioridad": "Alta",
+      "implementacion": "Agregar un input sobre la tabla que filtre filas en tiempo real con JavaScript usando filter() sobre el array de visitantes.",
+      "estado": "Pendiente",
+      "creadoEn": "2026-06-01T11:20:00.000Z"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c001",
+      "requisito": "El proyecto ejecuta con npm run start",
+      "cumple": true,
+      "evidencia": "evidencias/proyecto-funcionando/proyecto-ejecutando.png"
+    },
+    {
+      "id": "c002",
+      "requisito": "JSON Server funciona en http://localhost:3001",
+      "cumple": true,
+      "evidencia": "evidencias/json-server/json-server-activo.png"
+    },
+    {
+      "id": "c003",
+      "requisito": "El formulario valida datos antes de guardar",
+      "cumple": true,
+      "evidencia": "evidencias/pruebas/formulario-validacion.png"
+    },
+    {
+      "id": "c004",
+      "requisito": "Los registros se guardan en db.json",
+      "cumple": true,
+      "evidencia": "evidencias/pruebas/registro-guardado.png"
+    },
+    {
+      "id": "c005",
+      "requisito": "La consola no muestra errores criticos",
+      "cumple": true,
+      "evidencia": "evidencias/consola/consola-sin-errores.png"
+    },
+    {
+      "id": "c006",
+      "requisito": "El sitio se adapta a vista movil",
+      "cumple": true,
+      "evidencia": "evidencias/responsive/vista-movil.png"
+    },
+    {
+      "id": "c007",
+      "requisito": "La exposicion tiene guion y decisiones tecnicas",
+      "cumple": true,
+      "evidencia": "docs/01-guion-exposicion.md y docs/02-decisiones-tecnicas.md completos"
+    },
+    {
+      "id": "c008",
+      "requisito": "El plan de mejora continua esta diligenciado",
+      "cumple": true,
+      "evidencia": "docs/03-plan-mejora-continua.md con 5 mejoras propuestas"
+    }
+  ],
+  "decisiones": [
+    {
+      "id": "d001",
+      "decision": "Usar JSON Server como base de datos local",
+      "justificacion": "Permite simular una API REST completa sin construir ni desplegar un backend real, ideal para entornos de aprendizaje.",
+      "beneficio": "Facilita practicar operaciones GET, POST, PATCH y DELETE con datos persistentes en db.json sin infraestructura adicional.",
+      "creadoEn": "2026-06-01T12:00:00.000Z"
+    },
+    {
+      "id": "d002",
+      "decision": "Separar el JavaScript en modulos independientes",
+      "justificacion": "Poner todo el codigo en un solo archivo dificulta la lectura, el mantenimiento y la correccion de errores.",
+      "beneficio": "Cada modulo tiene una responsabilidad unica. Localizar y corregir el bug de validacion de telefono fue posible yendo directamente a validaciones.js sin afectar otros modulos.",
+      "creadoEn": "2026-06-01T12:10:00.000Z"
+    },
+    {
+      "id": "d003",
+      "decision": "Usar SweetAlert2 para confirmaciones y alertas",
+      "justificacion": "Los dialogos nativos del navegador alert() y confirm() no son personalizables y tienen estilos inconsistentes entre navegadores.",
+      "beneficio": "Las confirmaciones tienen diseno profesional, comunican claramente las consecuencias de acciones destructivas y refuerzan la identidad visual del proyecto.",
+      "creadoEn": "2026-06-01T12:20:00.000Z"
+    },
+    {
+      "id": "d004",
+      "decision": "Validar telefono con expresion regular exacta",
+      "justificacion": "La validacion original aceptaba numeros con 7 o mas digitos, permitiendo guardar telefonos invalidos en la base de datos.",
+      "beneficio": "La expresion /^\\d{10}$/ garantiza exactamente 10 digitos numericos, alineando la validacion con el formato de telefono colombiano estandar y protegiendo la integridad de los datos.",
+      "creadoEn": "2026-06-01T12:30:00.000Z"
+    }
+  ],
+  "entregaFinal": [
+    {
+      "id": "e001",
+      "version": "1.0 final",
+      "estado": "Listo para exposicion",
+      "responsable": "Estudiante Semana 16",
+      "observaciones": "Todos los TODO ESTUDIANTE resueltos. Validacion de telefono con 10 digitos exactos. Confirmacion de eliminacion mejorada. Documentos docs/ completos. Checklist marcado. Cuatro decisiones tecnicas registradas.",
+      "actualizadoEn": "2026-06-01T13:00:00.000Z"
+    }
+  ],
+  "bugs": [
+    {
+      "id": "b001",
+      "titulo": "Validacion de telefono incompleta",
+      "prioridad": "Media",
+      "estado": "Resuelto",
+      "archivo": "src/js/validaciones.js",
+      "correccion": "Se cambio la condicion de length >= 7 a /^\\d{10}$/.test(telefono) para exigir exactamente 10 digitos en formato colombiano.",
+      "evidencia": "evidencias/pruebas/telefono-invalido.png y evidencias/pruebas/telefono-valido.png",
+      "creadoEn": "2026-06-01T13:00:00.000Z"
+    }
+  ],
+  "preguntasDefensa": [
+    {
+      "id": "p001",
+      "pregunta": "Que problema resuelve tu proyecto web?"
+    },
+    {
+      "id": "p002",
+      "pregunta": "Por que usaste JSON Server en lugar de una base real?"
+    },
+    {
+      "id": "p003",
+      "pregunta": "Que evidencia demuestra que el proyecto funciona?"
+    },
+    {
+      "id": "p004",
+      "pregunta": "Que mejora implementarias en una siguiente version?"
+    },
+    {
+      "id": "p005",
+      "pregunta": "Que decision tecnica fue la mas importante y por que?"
+    },
+    {
+      "id": "p006",
+      "pregunta": "Como garantizas que los datos del formulario son validos antes de guardarlos?"
+    },
+    {
+      "id": "p007",
+      "pregunta": "Por que separaste el JavaScript en modulos en lugar de un solo archivo?"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
